@@ -1,0 +1,101 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Invoice</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-grid class="invoice-box">
+ 
+    <!-- Header -->
+    <ion-row>
+      <ion-col size="6">
+        <h2>[Company Name]</h2>
+        <p>[Street Address]</p>
+        <p>[City, ST ZIP]</p>
+        <p>Phone: [000-000-0000]</p>
+        <p>Fax: [000-000-0000]</p>
+      </ion-col>
+      <ion-col size="6" class="right">
+        <h1>INVOICE</h1>
+        <p><b>Date:</b> 13 Nov 2025</p>
+        <p><b>Invoice #:</b> 123456</p>
+        <p><b>Customer ID:</b> 123</p>
+      </ion-col>
+    </ion-row>
+ 
+    <!-- Bill To / Ship To -->
+    <ion-row class="bill-ship">
+      <ion-col size="6">
+        <h3>BILL TO</h3>
+        <p>[Name]</p>
+        <p>[Company Name]</p>
+        <p>[Street Address]</p>
+        <p>[City, ST ZIP]</p>
+      </ion-col>
+      <ion-col size="6">
+        <h3>SHIP TO</h3>
+        <p>[Name]</p>
+        <p>[Company Name]</p>
+        <p>[Street Address]</p>
+        <p>[City, ST ZIP]</p>
+      </ion-col>
+    </ion-row>
+ 
+    <!-- Table Header -->
+    <ion-row class="table-header">
+      <ion-col size="2">ITEM #</ion-col>
+      <ion-col size="4">DESCRIPTION</ion-col>
+      <ion-col size="2">QTY</ion-col>
+      <ion-col size="2">UNIT PRICE</ion-col>
+      <ion-col size="2">TOTAL</ion-col>
+    </ion-row>
+ 
+    <!-- Table Rows -->
+    <ion-row class="table-row">
+      <ion-col size="2">2345678</ion-col>
+      <ion-col size="4">Product XYZ</ion-col>
+      <ion-col size="2">15</ion-col>
+      <ion-col size="2">$150.00</ion-col>
+      <ion-col size="2">$2,250.00</ion-col>
+    </ion-row>
+    <ion-row class="table-row">
+      <ion-col size="2">2434242</ion-col>
+      <ion-col size="4">Product ABC</ion-col>
+      <ion-col size="2">1</ion-col>
+      <ion-col size="2">$75.00</ion-col>
+      <ion-col size="2">$75.00</ion-col>
+    </ion-row>
+ 
+    <!-- Totals -->
+    <ion-row class="totals">
+      <ion-col size="8"></ion-col>
+      <ion-col size="2" class="right"><b>Subtotal</b></ion-col>
+      <ion-col size="2" class="right">$2,325.00</ion-col>
+    </ion-row>
+    <ion-row class="totals">
+      <ion-col size="8"></ion-col>
+      <ion-col size="2" class="right"><b>Tax (6.875%)</b></ion-col>
+      <ion-col size="2" class="right">$159.84</ion-col>
+    </ion-row>
+    <ion-row class="totals grand-total">
+      <ion-col size="8"></ion-col>
+      <ion-col size="2" class="right"><b>Total</b></ion-col>
+      <ion-col size="2" class="right"><b>$2,484.84</b></ion-col>
+    </ion-row>
+ 
+    <!-- Footer -->
+    <ion-row class="footer">
+      <ion-col>
+        <p><b>Other Comments or Special Instructions:</b></p>
+        <ol>
+          <li>Total payment due in 30 days</li>
+          <li>Please include the invoice number on your check</li>
+        </ol>
+        <p class="thankyou">Thank You For Your Business!</p>
+      </ion-col>
+    </ion-row>
+ 
+  </ion-grid>
+ 
+</ion-content>

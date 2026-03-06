@@ -1,0 +1,40 @@
+<ion-header [translucent]="true">
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-button fill="clear" class="back-btn" (click)="GoBack()">
+    <ion-icon name="return-down-back-outline"></ion-icon>
+  </ion-button>
+ 
+  <ion-button class="AddWishlist" color="light">
+    <ion-icon name="heart-outline"></ion-icon>
+  </ion-button>
+ 
+  <img src="{{displayItem.productImage}}" class="productimage">
+
+  <!-- 这里开始：全部文字加成 text-black -->
+  <h1 class="text-black">{{ displayItem.ProductName }}</h1>
+  <p class="text-black">Price : RM {{displayItem.ProductPrice}}</p>
+  <p class="desc text-black">{{ displayItem.ProductDescription }}</p>
+  <!-- 这里结束 -->
+
+  <div class="midsession"></div>
+ 
+  <div class="plusorminusSession">
+    <ion-card>
+      <ion-grid>
+        <ion-row>
+          <ion-col (click)="minusQty()" class="quantitytext" size="3">-</ion-col>
+          <ion-col size="auto"><div class="divider"></div></ion-col>
+          <ion-col class="quantitytext" size="3">{{Quantity}}</ion-col>
+          <ion-col size="auto"><div class="divider"></div></ion-col>
+          <ion-col (click)="plusQty()" class="quantitytext" size="3">+</ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card>
+  </div>
+ 
+  <ion-button class="AddToCartBtn" (click)="AddtoCart()">
+    Add To Cart
+  </ion-button>
+</ion-content>

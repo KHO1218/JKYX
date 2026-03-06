@@ -1,0 +1,74 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>profilepage</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Top Profile Section -->
+    <div class="top-section">
+ 
+      <button class="back-btn" (click)="goBack()">
+        ←
+      </button>
+ 
+      <div class="profile-pic">
+        <img src="assets/profile.jpg" alt="profile" />
+      </div>
+ 
+      <h2>{{ user.username }}</h2>
+      <p class="email">{{ user.email }}</p>
+ 
+      <button class="home-btn" (click)="goHome()">Back to Home</button>
+    </div>
+ 
+    <!-- Account Info Section -->
+    <div class="info-section">
+      <h3>Account Info</h3>
+ 
+      <div class="info-item">
+       
+        <div>
+          <p class="label">Name</p>
+          <p class="value">{{ user.name }}</p>
+        </div>
+      </div>
+ 
+      <div class="info-item">
+       
+        <div>
+          <p class="label">Mobile</p>
+          <p class="value">{{ user.mobile }}</p>
+        </div>
+      </div>
+ 
+      <div class="info-item">
+       
+        <div>
+          <p class="label">Email</p>
+          <p class="value">{{ user.email }}</p>
+        </div>
+      </div>
+ 
+      <div class="info-item">
+       
+        <div>
+          <p class="label">Address</p>
+          <p class="value">{{ user.address }}</p>
+        </div>
+      </div>
+ 
+      <div class="info-item">
+       
+        <div>
+          <p class="label">D.O.B</p>
+          <p class="value">{{ user.dob }}</p>
+        </div>
+      </div>
+ 
+      <!-- Logout Button -->
+      <button class="logout-btn" (click)="logout()">Logout</button>
+  
+  </div>
+ 
+</ion-content>

@@ -1,0 +1,62 @@
+<ion-content [fullscreen]="true" class="mainbackground content-padding">
+
+    <div class="topsession">
+    <div>
+      <ion-button class="back-btn" (click)="gobacktoProductList()">
+        <ion-icon name="return-down-back-outline"></ion-icon>
+      </ion-button>
+      <ion-button class="delete-btn" color="light" (click)="clearCart()">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </div>
+    <h1>My Order</h1>
+    <div class="scrollable-list">
+      <ion-list class="CartItemList">
+        <ion-item *ngFor="let pair of cartlist">
+          <ion-grid>
+           <ion-row class="CartItemRow">
+  <div class="CartItemLeft">
+    <div class="BackGroundColorCartItem"></div>
+    <img src="{{pair.productImage}}" class="ProductImage" />
+    <ion-card class="quantitySession">
+      <ion-row>
+        <ion-col (click)="minusQty(pair.Id)" class="quantitytext">-</ion-col>
+        <ion-col size="auto"><div class="divider"></div></ion-col>
+        <ion-col class="quantitytext">{{pair.Quantity}}</ion-col>
+        <ion-col size="auto"><div class="divider"></div></ion-col>
+        <ion-col (click)="plusQty(pair.Id)" class="quantitytext">+</ion-col>
+      </ion-row>
+    </ion-card>
+  </div>
+  <div class="CartItemRight">
+    <h3>{{pair.ProductName}}</h3>
+    <h1>{{pair.ProductPrice}}</h1>
+    <p><i>{{pair.ProductDescription}}</i></p>
+  </div>
+</ion-row>
+          </ion-grid>
+        </ion-item>
+      </ion-list>
+    </div>
+  </div>
+</ion-content>
+<ion-footer>
+  <ion-toolbar>
+    <ion-grid>
+      <ion-row class="footer-row">
+        <ion-col size="5" class="total-col">
+          <div class="total-box">
+            Total: ${{ GrandTotal.toFixed(2) }}
+          </div>
+        </ion-col>
+        <ion-col size="7" class="confirm-col">
+          <ion-button expand="block" color="success"
+                      (click)="confirmOrder()"
+                      [disabled]="cartlist.length === 0">
+            Confirm Order
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

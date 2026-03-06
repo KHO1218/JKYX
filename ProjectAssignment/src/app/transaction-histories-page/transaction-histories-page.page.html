@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Transaction History</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="page-bg">
+  <ion-list>
+    <ion-item *ngFor="let bill of transactions" class="transaction-card" lines="none">
+      <ion-label>
+        <!-- Card Header -->
+        <div class="card-header">
+          <h2>Bill ID: {{ bill.billId }}</h2>
+          <span class="date">{{ bill.date }}</span>
+        </div>
+ 
+        <!-- Items -->
+        <div *ngFor="let i of bill.items" class="bill-item">
+          <img [src]="i.productImage" class="item-img">
+          <div class="item-info">
+            <div class="item-name">{{ i.ProductName }}</div>
+            <div class="item-qty-price">
+              <span class="item-qty">x {{ i.Quantity }}</span>
+              <span class="item-price">${{ (i.ProductPrice * i.Quantity) | number:'1.2-2' }}</span>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- Total -->
+        <div class="total">
+          Total: ${{ bill.grandTotal | number:'1.2-2' }}
+        </div>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
